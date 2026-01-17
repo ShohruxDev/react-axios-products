@@ -1,0 +1,53 @@
+.cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.btn{
+  padding: 20px 35px;
+  background-color: darkcyan;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  color: white;
+  margin-top: 7px;
+}
+.btn:hover{
+  background-color: rgb(14, 126, 126);
+}
+.input{
+  padding: 17px 12px;
+  margin-left: 50px;
+  border-radius: 8px;
+  border: none;
+  background-color: #e7e0e0;
+}
+.loader {
+  --s: 40px;
+  --g: 5px;  
+  
+  height: calc(2*(var(--s) + var(--g)));
+  aspect-ratio: 1;
+  background:
+    radial-gradient(calc(var(--s)/sqrt(2)) at calc(50% - .1*var(--s)) calc(50% - .2*var(--s)),#0000 5%,60%,#111 98%), 
+    linear-gradient(#FE4365 0 0) no-repeat #fff; 
+  background-size: 50% 50%;
+  mask: radial-gradient(calc(var(--s)/2),#000 calc(100% - 1px),#0000) 0 0/50% 50%;
+  animation: l12 steps(3) 1.5s infinite;
+}
+@keyframes l12 {
+  0%,12.5%    {background-position:0 0}
+  12.6%,37.5% {background-position:0 0,100% 0}
+  37.6%,62.5% {background-position:0 0,100% 100%}
+  62.6%,87.5% {background-position:0 0,0 100%}
+  87.6%,100%  {background-position:0 0}
+}
+.loader{
+  display: block;
+  margin: 0 auto; 
+}
